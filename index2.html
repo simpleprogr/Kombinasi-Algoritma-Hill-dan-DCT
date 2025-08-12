@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <meta name="description" content="The most popular HTML, CSS, and JS library in the world.">
+      <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+      <meta name="generator" content="Jekyll v3.7.2">
+
+      <title>DISCRETE COSINE TRANSFORM</title>
+
+      <!-- Bootstrap core CSS -->
+
+      <link href="dist/css/bootstrap.css" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!--navbar-->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="nav-item nav-link active" href="index.html">HALAMAN UTAMA</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-item nav-link active" href="index2.html">WATERMARKING </a>
+          <a class="nav-item nav-link" href="index3.html">EKSTRAKSI</a>
+          <a class="nav-item nav-link
+          " href="index4.html">PENGUJIAN PSNR</a>
+        </div>
+      </div>
+    </nav>
+<!--navbarend-->
+
+<br>
+<div class="container">
+<div class="card mx-auto" style="max-width: 100%;">
+<div class="card-header">
+	WATERMARKING CITRA DIGITAL
+</div>
+</div>
+
+<div class="card mx-auto">
+<div class="row">
+<div class="col-md-6">
+<div class="d-flex justify-content-center">
+	<label for="gambar" class="font-weight-bold">CITRA ASLI</label>
+</div></br>
+
+<div class="d-flex justify-content-center">
+	<input type="file" id="file" accept="image/*" id="" onchange="showPreviewOne(event);">
+</div></br>
+
+<div id="source" class="d-flex justify-content-center">
+	<img id="file-ip-1-preview" src="https://i.ibb.co/ZVFsg37/default.png" height="250" alt="Image preview...">
+</div></br>
+</div>
+  
+<div class="col-md-6">
+<div class="d-flex justify-content-center">
+	<label for="pesan" class="font-weight-bold">TEKS WATERMARK</label>
+</div></br></br></br>
+
+<div class="d-flex justify-content-center">
+	<textarea class="form-control" id="msg" style="width:80%;height:80px;" placeholder="Input teks watermark.."></textarea>
+</div></br>
+
+<div class="d-flex justify-content-center">
+	<button class="btn btn-primary" style="width:80%;" onclick='writeIMG()'>TAMBAH WATERMARK</button>
+</div>	
+</div>
+</div>
+</div></br></br>
+
+    </body>
+    <script src="jquery.min.js"></script>
+    <script src="dct.js"></script>
+    <script src="cryptostego.min.js"></script>
+    <script>
+    function writeIMG(){
+      var start = new Date().getTime();
+      console.time('embed');
+        function writefunc(){
+            if(writeMsgToCanvas('canvas',$("#msg").val(),$("#pass").val(),3)!=null){ 
+            var myCanvas = document.getElementById("canvas");  
+            var image = myCanvas.toDataURL("image/jpeg",1.0);    
+            var element = document.createElement('a');
+            element.setAttribute('href', image);
+            element.setAttribute('download', 'result.jpg');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);        
+        }
+        }
+        loadIMGtoCanvas('file','canvas',writefunc,500);
+        var end = new Date().getTime();
+        var time = end-start;
+        console.log(time);
+        console.timeEnd('embed');
+    }
+
+function showPreviewOne(event){
+      if(event.target.files.length > 0){
+        let src = URL.createObjectURL(event.target.files[0]);
+        let preview = document.getElementById("file-ip-1-preview");
+        preview.src = src;
+        preview.style.display = "block";
+      } 
+    }
+
+function add_trade()
+{    
+    setTimeout(function(){ 
+    	var myElement = $('#source');
+    	var img = myElement.clone();
+    	var element = document.getElementById("temp");
+    	element.parentNode.removeChild(element);
+    	$('#value').append(img); }, 5000);
+}
+
+function showPreviewTwo(event){
+      if(event.target.files.length > 0){
+        let src = URL.createObjectURL(event.target.files[0]);
+        let preview = document.getElementById("file-ip-2-preview");
+        preview.src = src;
+        preview.style.display = "block";
+      } 
+    }
+
+    function myImgRemoveFunctionOne() {
+      document.getElementById("file-ip-1-preview").src = "https://i.ibb.co/ZVFsg37/default.png";
+    }
+    </script>
+    </html>
+    
